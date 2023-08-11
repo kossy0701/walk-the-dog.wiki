@@ -57,7 +57,7 @@ struct Book {
 }
 
 fn main() {
-    let my_book = Book {
+    let book = Book {
         title: "RustWebAssemblyによるゲーム開発".to_string(),
         author: "Eric Smith".to_string(),
         publication_year: 2023,
