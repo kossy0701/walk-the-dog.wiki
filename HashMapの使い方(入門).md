@@ -2,7 +2,7 @@
 
 1. 作成
 
-```
+```rust
 let mut hash_map = HashMap::new();
 ```
 
