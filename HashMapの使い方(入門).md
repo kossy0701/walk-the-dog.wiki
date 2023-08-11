@@ -67,4 +67,4 @@ map.clear();
 
 ```rust
 map1.extend(map2);
-``
+```
