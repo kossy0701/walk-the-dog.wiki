@@ -65,7 +65,7 @@ fn main() {
     };
 
     // BookをJSON文字列にシリアル化
-    let serialized_book = serde_json::to_string(&my_book).unwrap();
+    let serialized_book = serde_json::to_string(&book).unwrap();
     println!("Serialized Book: {}", serialized_book);
 }
 ```
