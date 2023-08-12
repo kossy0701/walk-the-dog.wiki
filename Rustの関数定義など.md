@@ -148,3 +148,7 @@ https://doc.rust-jp.rs/book-ja/appendix-02-operators.html
   - 「dyn」は dynamic の略語のようである
 
 ## wasm_bindgen_futures::JsFuture::from(resp.json()?).await
+
+- resp.json()はレスポンスボディをJSONとして読み込むJavaScriptのメソッド
+- resp.json()は返り値としてPromiseを返却するので、wasm_bindgen_futures::JsFuture::fromを使用してRustのFutureに変換する
+- awaitで非同期にそのJSONの読み込みを待つことができる
