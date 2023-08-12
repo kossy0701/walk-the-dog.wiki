@@ -114,5 +114,5 @@ String は、動的にメモリを確保して拡張することができる文�
   - Option<T> は、値が存在するかしないかの2つの状態を持つ列挙型で、Some(T) と None の2つの値を返しうる
 - unwrap()はSome<T>で値が存在する場合はその値を返し、Noneなら例外をthrowする関数
 
-## let resp_value = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(json_path)).await?; 
+## wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(json_path)).await?
 
