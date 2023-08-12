@@ -98,5 +98,21 @@ String は、動的にメモリを確保して拡張することができる文�
 
 ## -> Result<JsValue, JsValue>
 
-- fetch_json関数の返り値の型注釈
-- 
+- fetch_json関数の戻り値の型注釈
+- ResultはRustの標準ライブラリに含まれる列挙型(enum)
+  - 成功(Ok)または失敗(Err)のどちらかの値を持つことができる
+  - なので、成功したらJsValue型の値が返ってくることを期待し、失敗してもJsValue型の値が返ってくることを期待している
+- JsValue型はJavaScriptの値とRustの間で値をやり取りするための型
+
+## let window = web_sys::window().unwrap();
+
+- letはRustで変数を定義する際に使うフレーズ(予約語)
+  - デフォルトではimmutableとして定義される
+  - mutableな変数にしたい場合は let mut window のように、変数名の前に mut キーワードを付与すればOK
+- web_sys::window()関数は、Web ブラウザのwindowオブジェクトを取得するための関数
+  -  web_sys::window()関数は、Option<Window> 型を返す
+  - Option<T> は、値が存在するかしないかの2つの状態を持つ列挙型で、Some(T) と None の2つの値を返しうる
+- unwrap()はSome<T>で値が存在する場合はその値を返し、Noneなら例外をthrowする関数
+
+## let resp_value = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(json_path)).await?; 
+
