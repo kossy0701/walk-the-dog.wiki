@@ -28,7 +28,7 @@ https://async-book-ja.netlify.app/01_getting_started/01_chapter
 - デフォルトでprivate(モジュールの外側からのアクセスが不可能)関数として定義される
 - パブリック関数として定義したい場合は、pub fn というように、fnの前にpubと書く
 
-### 関数ポインタ
+`関数ポインタ`
 
 ```rust
 fn add(x: i32, y: i32) -> i32 {
