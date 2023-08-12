@@ -114,5 +114,20 @@ String は、動的にメモリを確保して拡張することができる文�
   - Option<T> は、値が存在するかしないかの2つの状態を持つ列挙型で、Some(T) と None の2つの値を返しうる
 - unwrap()はSome<T>で値が存在する場合はその値を返し、Noneなら例外をthrowする関数
 
-## wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(json_path)).await?
+## wasm_bindgen_futures::JsFuture::from
 
+- WASMとRustのFuture間での変換をサポートするクレートの一部
+- JsFuture::fromはJavaScriptのPromiseをRustのFutureに変換する関数
+- JavaScriptのfetchメソッドはPromiseを返すので変換が必要になる
+
+## (window.fetch_with_str(json_path)).await?
+
+- fetch_with_strはweb_sysのWindowオブジェクトに提供されるメソッドの1つ
+- 指定されたURLからリソースを非同期的に取得する
+- awaitは、非同期の処理が完了するまで関数の実行を一時停止し、その後結果を返して関数の実行を再開できる関数
+- 「?」
+  - もし値がErrまたはNoneであれば、その時点での関数の実行を早期終了し、そのエラーまたはNoneを関数の呼び出し元に返す
+  - もし値がOkまたはSomeであれば、その値の中身を取り出して続行します。
+
+【参考】
+https://doc.rust-jp.rs/book-ja/appendix-02-operators.html
