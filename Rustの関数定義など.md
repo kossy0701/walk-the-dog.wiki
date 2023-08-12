@@ -129,5 +129,15 @@ String は、動的にメモリを確保して拡張することができる文�
   - もし値がErrまたはNoneであれば、その時点での関数の実行を早期終了し、そのエラーまたはNoneを関数の呼び出し元に返す
   - もし値がOkまたはSomeであれば、その値の中身を取り出して続行します。
 
+## web_sys::Response
+
+- 変数の型注釈
+- respという変数がweb_sys::Response型であることを明示できる
+- vscodeなどのエディタにRustの拡張ライブラリinstallされていれば、マウスオーバーすると型の情報が表示される
+
+<img width="518" alt="スクリーンショット 2023-08-12 14 10 49" src="https://github.com/kossy0701/walk-the-dog/assets/38195368/2e378b57-b745-485e-9b48-c9601fa465d5">
+
+## resp_value.dyn_into()?
+
 【参考】
 https://doc.rust-jp.rs/book-ja/appendix-02-operators.html
