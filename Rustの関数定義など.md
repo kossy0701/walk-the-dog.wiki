@@ -129,6 +129,9 @@ String は、動的にメモリを確保して拡張することができる文�
   - もし値がErrまたはNoneであれば、その時点での関数の実行を早期終了し、そのエラーまたはNoneを関数の呼び出し元に返す
   - もし値がOkまたはSomeであれば、その値の中身を取り出して続行します。
 
+【参考】
+https://doc.rust-jp.rs/book-ja/appendix-02-operators.html
+
 ## web_sys::Response
 
 - 変数の型注釈
@@ -139,5 +142,9 @@ String は、動的にメモリを確保して拡張することができる文�
 
 ## resp_value.dyn_into()?
 
-【参考】
-https://doc.rust-jp.rs/book-ja/appendix-02-operators.html
+- dyn_intoは、wasm_bindgenクレートが提供するメソッドの一つ
+  - 一つのJavaScriptの型を別のJavaScriptの型に動的にキャストできる
+  - 正確に型変換が期待通りに行えるかどうかを検査し、変換が可能な場合はその変換を行い、不可能な場合はエラーを返す
+  - 「dyn」は dynamic の略語のようである
+
+## wasm_bindgen_futures::JsFuture::from(resp.json()?).await
